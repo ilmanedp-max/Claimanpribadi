@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B5CAD" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Claiman EDP" />
+  <title>Claiman EDP — PT. Indomarco Prismatama</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #F2F4F7;
+      --bg-desk: #E6EBF1;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --line: #E2E7EE;
+      --line-strong: #CBD5E1;
+      --text: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --primary: #0B5CAD;
+      --primary-dark: #084785;
+      --primary-soft: #EBF3FC;
+      --primary-text: #FFFFFF;
+      --accent-red: #D92D20;
+      --accent-amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --accent-green: #15803D;
+      --green-soft: #DCFCE7;
+      --wa: #16A34A;
+      --wa-dark: #15803D;
+      --draft-text: #475569;
+      --draft-soft: #F1F5F9;
+      --cat-kos: #0B5CAD;
+      --cat-makan: #D97706;
+      --cat-trans: #0F766E;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.07);
+      --shadow-fab: 0 6px 18px rgba(11, 92, 173, 0.30);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background: var(--bg-desk);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.05), 0 12px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Top App Bar (Material 3) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-badge::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #E52521 0%, #E52521 50%, #FACC15 50%, #FACC15 100%);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      background: #EEF2F6;
+      color: var(--text);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 14px 14px calc(92px + var(--safe-bottom));
+      overflow-y: auto;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .hero-card {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      right: -55px;
+      top: -65px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+    }
+
+    .hero-period {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .hero-amount {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-meta-item {
+      min-width: 0;
+    }
+
+    .hero-meta-label {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 2px;
+    }
+
+    .hero-meta-val {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Quick Action Strip */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 11px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .quick-btn:active {
+      transform: scale(0.97);
+      background: var(--surface-alt);
+    }
+
+    .quick-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .quick-icon.img { background: #EBF3FC; color: var(--primary); }
+    .quick-icon.xls { background: #DCFCE7; color: #15803D; }
+    .quick-icon.wa  { background: #E7F9EE; color: #16A34A; }
+
+    .quick-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 2px 8px;
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-link {
+      border: none;
+      background: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    /* Breakdown Bars */
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .cat-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+    }
+
+    .cat-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cat-val {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .bar-track {
+      height: 7px;
+      background: #EDF1F6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Claim Item Card */
+    .claim-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .claim-card:active {
+      transform: scale(0.99);
+      border-color: var(--line-strong);
+    }
+
+    .claim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .claim-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .claim-date {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-draft { background: var(--draft-soft); color: var(--draft-text); }
+    .status-diajukan { background: var(--amber-soft); color: var(--accent-amber); }
+    .status-cair { background: var(--green-soft); color: var(--accent-green); }
+
+    .claim-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 9px;
+    }
+
+    .mini-chip {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--surface-alt);
+      border: 1px solid #EAEFF5;
+      border-radius: 7px;
+      padding: 3px 7px;
+    }
+
+    .claim-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #F8FAFC;
+      border-left: 2.5px solid #CBD5E1;
+      padding: 5px 8px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .claim-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .claim-total-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .claim-total-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .claim-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-action {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-action:active { background: #F1F5F9; }
+    .chip-action.wa { color: var(--wa); border-color: #BBF7D0; background: #F0FDF4; }
+    .chip-action.del { color: var(--accent-red); border-color: #FECACA; background: #FEF2F2; }
+
+    /* Search & Filter Bar */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px 10px 38px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #BFD7F2;
+    }
+
+    /* Month filter */
+    .month-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .month-select {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    /* Report Preview Box */
+    .preview-wrap {
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .preview-wrap canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-dark); }
+    .btn-excel { background: #166534; color: #fff; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-danger-outline {
+      background: #FEF2F2;
+      color: var(--accent-red);
+      border: 1px solid #FECACA;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 34px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #EEF2F6;
+      color: #94A3B8;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+    }
+
+    .empty-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .empty-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* FAB (Android style) */
+    .fab {
+      position: fixed;
+      right: max(16px, calc(50% - 224px));
+      bottom: calc(74px + var(--safe-bottom));
+      z-index: 25;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      height: 52px;
+      padding: 0 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-fab);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+      background: var(--primary-dark);
+    }
+
+    /* Bottom Navigation (Material 3) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+      z-index: 30;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 0;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-pill {
+      width: 56px;
+      height: 30px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item.active .nav-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Bottom Sheet / Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeOverlay 0.18s ease;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92dvh;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(36px); opacity: 0.9; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+
+    .sheet-head {
+      padding: 10px 18px 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sheet-body {
+      padding: 14px 18px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sheet-foot {
+      padding: 12px 18px calc(14px + var(--safe-bottom));
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11, 92, 173, 0.12);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .input-prefix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-prefix-wrap .form-control {
+      padding-left: 38px;
+      font-weight: 600;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .total-box {
+      background: var(--primary-soft);
+      border: 1px solid #C8DFF5;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .total-box-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .total-box-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Photo upload preview */
+    .upload-box {
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    .receipt-preview {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      object-fit: contain;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #1F2937;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Info Box */
+    .info-note {
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .badge-sample {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 6px;
+      background: #EEF2F6;
+      color: #475569;
+      border-radius: 5px;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 13px;
+    }
+
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: var(--text-muted); }
+    .detail-val { font-weight: 600; color: var(--text); text-align: right; max-width: 65%; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">EDP</div>
+        <div class="brand-text">
+          <div class="brand-title">Claiman Pribadi</div>
+          <div class="brand-sub" id="headerSub">EDP · PT. Indomarco Prismatama</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnOpenProfile" title="Profil & Pengaturan" aria-label="Profil & Pengaturan">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M20 21a8 8 0 1 0-16 0"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Area -->
+    <main class="main-content">
+      <!-- VIEW 1: BERANDA -->
+      <section class="view active" id="view-home">
+        <div class="card hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="hero-label">Total Claiman Bulan Ini</div>
+              <div class="hero-amount" id="homeTotalAll">Rp 0</div>
+            </div>
+            <span class="hero-period" id="homePeriodBadge">Des 2026</span>
+          </div>
+          <div class="hero-meta-row">
+            <div class="hero-meta-item">
+              <div class="hero-meta-label">Penginapan/Kos</div>
+              <div class="hero-meta-val" id="homeSumKos">Rp 0</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="hero-meta-label">Konsumsi/Makan</div>
+              <div class="hero-meta-val" id="homeSumMakan">Rp 0</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="hero-meta-label">Transportasi</div>
+              <div class="hero-meta-val" id="homeSumTrans">Rp 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-btn" id="quickDownloadImg">
+            <div class="quick-icon img">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="m21 15-5-5L5 21"></path>
+              </svg>
+            </div>
+            <span class="quick-label">Unduh Gambar</span>
+          </button>
+          <button class="quick-btn" id="quickDownloadExcel">
+            <div class="quick-icon xls">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <path d="M14 2v6h6"></path>
+                <path d="M8 13h8M8 17h8M12 11v8"></path>
+              </svg>
+            </div>
+            <span class="quick-label">Unduh Excel</span>
+          </button>
+          <button class="quick-btn" id="quickShareWA">
+            <div class="quick-icon wa">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </div>
+            <span class="quick-label">Share ke WA</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="section-title">Komposisi Biaya</span>
+            <span style="font-size:11.5px; color:var(--text-muted);" id="homeCountBadge">0 klaim</span>
+          </div>
+          <div class="cat-list">
+            <div>
+              <div class="cat-row-top">
+                <span class="cat-name"><span class="dot" style="background:var(--cat-kos);"></span>Penginapan / Kos</span>
+                <span class="cat-val" id="pctKos">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="barKos" style="width:0%; background:var(--cat-kos);"></div></div>
+            </div>
+            <div>
+              <div class="cat-row-top">
+                <span class="cat-name"><span class="dot" style="background:var(--cat-makan);"></span>Konsumsi / Makan</span>
+                <span class="cat-val" id="pctMakan">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="barMakan" style="width:0%; background:var(--cat-makan);"></div></div>
+            </div>
+            <div>
+              <div class="cat-row-top">
+                <span class="cat-name"><span class="dot" style="background:var(--cat-trans);"></span>Transportasi</span>
+                <span class="cat-val" id="pctTrans">0%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="barTrans" style="width:0%; background:var(--cat-trans);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-title">Claiman Terbaru</span>
+          <button class="section-link" id="btnSeeAll">Lihat semua</button>
+        </div>
+        <div id="homeRecentList"></div>
+      </section>
+
+      <!-- VIEW 2: DAFTAR KLAIM -->
+      <section class="view" id="view-claims">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Cari judul claiman atau keterangan..." />
+        </div>
+
+        <div class="filter-scroll" id="statusFilterRow">
+          <button class="filter-chip active" data-status="all">Semua</button>
+          <button class="filter-chip" data-status="Draft">Draft</button>
+          <button class="filter-chip" data-status="Diajukan">Diajukan</button>
+          <button class="filter-chip" data-status="Cair">Cair</button>
+        </div>
+
+        <div class="month-row">
+          <select id="claimsMonthFilter" class="month-select"></select>
+        </div>
+
+        <div id="claimsList"></div>
+      </section>
+
+      <!-- VIEW 3: LAPORAN & EKSPOR -->
+      <section class="view" id="view-report">
+        <div class="card">
+          <div class="section-title" style="margin-bottom:8px;">Filter Periode Laporan</div>
+          <div class="month-row" style="margin-bottom:0;">
+            <select id="reportMonthFilter" class="month-select"></select>
+            <select id="reportStatusFilter" class="month-select" style="max-width:130px;">
+              <option value="all">Semua Status</option>
+              <option value="Draft">Draft</option>
+              <option value="Diajukan">Diajukan</option>
+              <option value="Cair">Cair</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="section-title">Preview Kartu Laporan</span>
+            <span style="font-size:11px; color:var(--text-muted);" id="reportItemCount">0 item</span>
+          </div>
+          <div class="preview-wrap">
+            <canvas id="reportCanvas" width="900" height="600"></canvas>
+          </div>
+
+          <div class="btn-stack">
+            <button class="btn btn-primary" id="btnDownloadImg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Gambar (PNG)
+            </button>
+            <div class="btn-row">
+              <button class="btn btn-excel" id="btnDownloadExcel">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6"></path>
+                </svg>
+                Download Excel
+              </button>
+              <button class="btn btn-wa" id="btnShareWA">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                Share ke WA
+              </button>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-outline" id="btnCopyWA">Salin Teks WA</button>
+              <button class="btn btn-outline" id="btnShareImgWA">Bagikan Gambar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="margin-bottom:8px;">Cadangan Data (Lokal HP)</div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="btn btn-outline" id="btnBackupJSON">Backup JSON</button>
+            <button class="btn btn-outline" id="btnRestoreTrigger">Restore JSON</button>
+            <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" />
+          </div>
+          <button class="btn btn-danger-outline" id="btnClearAllData">Hapus Semua Data</button>
+          <div class="info-note" style="margin-top:10px;">
+            Semua data tersimpan langsung di penyimpanan browser perangkat Anda (tanpa server luar). Gunakan Backup JSON secara berkala saat berpindah HP.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FAB -->
+    <button class="fab" id="fabAdd">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      Tambah
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item active" data-view="home">
+        <span class="nav-pill">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+          </svg>
+        </span>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-item" data-view="claims">
+        <span class="nav-pill">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+        </span>
+        <span>Klaim</span>
+      </button>
+      <button class="nav-item" data-view="report">
+        <span class="nav-pill">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6"></path>
+            <path d="M8 13h8"></path>
+            <path d="M8 17h5"></path>
+          </svg>
+        </span>
+        <span>Laporan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT KLAIM -->
+  <div class="backdrop" id="claimModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <span class="sheet-title" id="claimModalTitle">Tambah Claiman Baru</span>
+        <button class="icon-btn" id="closeClaimModal" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="claimForm" class="sheet-body">
+        <input type="hidden" id="editClaimId" />
+
+        <div class="form-group">
+          <label class="form-label" for="inpJudul">Judul Claiman (Untuk Apa) *</label>
+          <input type="text" id="inpJudul" class="form-control" placeholder="Contoh: Maintenance POS Toko T021 Bau-Bau" required />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="inpTanggal">Tanggal *</label>
+            <input type="date" id="inpTanggal" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inpStatus">Status</label>
+            <select id="inpStatus" class="form-control">
+              <option value="Draft">Draft</option>
+              <option value="Diajukan">Diajukan</option>
+              <option value="Cair">Cair</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inpKos">Penginapan / Kos</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" id="inpKos" class="form-control currency-input" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inpMakan">Konsumsi / Makan</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" id="inpMakan" class="form-control currency-input" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inpTrans">Transportasi</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" id="inpTrans" class="form-control currency-input" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="total-box">
+          <span class="total-box-label">Total Claiman</span>
+          <span class="total-box-val" id="formLiveTotal">Rp 0</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inpKet">Keterangan Tambahan (Opsional)</label>
+          <textarea id="inpKet" class="form-control" placeholder="Rincian BBM, nama kos/hotel, kode toko, nomor nota, dll."></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom:4px;">
+          <label class="form-label">Foto Nota / Struk (Opsional)</label>
+          <label class="upload-box" style="display:block;">
+            <span style="font-size:12.5px; color:var(--primary); font-weight:600;" id="receiptLabel">Pilih foto nota dari galeri / kamera</span>
+            <input type="file" id="inpFoto" accept="image/*" style="display:none;" />
+            <div id="receiptPreviewWrap" style="display:none;">
+              <img id="receiptPreviewImg" class="receipt-preview" alt="Preview nota" />
+              <div style="margin-top:6px;">
+                <button type="button" class="chip-action del" id="btnRemoveFoto">Hapus Foto</button>
+              </div>
+            </div>
+          </label>
+        </div>
+      </form>
+      <div class="sheet-foot">
+        <button type="submit" form="claimForm" class="btn btn-primary" id="btnSaveClaim">Simpan Claiman</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DETAIL KLAIM -->
+  <div class="backdrop" id="detailModal">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <span class="sheet-title">Detail Claiman</span>
+        <button class="icon-btn" id="closeDetailModal" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="detailBody"></div>
+      <div class="sheet-foot" id="detailFoot"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROFIL & PENGATURAN -->
+  <div class="backdrop" id="profileModal">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <span class="sheet-title">Profil Karyawan EDP</span>
+        <button class="icon-btn" id="closeProfileModal" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="profileForm" class="sheet-body">
+        <div class="form-group">
+          <label class="form-label" for="profNama">Nama Lengkap</label>
+          <input type="text" id="profNama" class="form-control" placeholder="Nama Anda" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profNik">NIK / ID Karyawan</label>
+          <input type="text" id="profNik" class="form-control" placeholder="Contoh: 2015XXXXXX" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profCabang">Bagian / Cabang</label>
+          <input type="text" id="profCabang" class="form-control" placeholder="EDP · PT. Indomarco Prismatama" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="profWa">Nomor WA Tujuan Laporan (Opsional)</label>
+          <input type="tel" id="profWa" class="form-control" placeholder="6281234567890 (tanpa + atau 0 di depan)" />
+          <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Kosongkan jika ingin memilih kontak langsung di WhatsApp saat share.</div>
+        </div>
+      </form>
+      <div class="sheet-foot">
+        <button type="submit" form="profileForm" class="btn btn-primary">Simpan Profil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI HAPUS -->
+  <div class="backdrop" id="confirmModal">
+    <div class="sheet" style="max-width:400px; border-radius:20px; margin:auto 16px; align-self:center;">
+      <div class="sheet-body" style="padding:20px;">
+        <div style="font-size:16px; font-weight:700; margin-bottom:6px;" id="confirmTitle">Konfirmasi</div>
+        <div style="font-size:13.5px; color:var(--text-secondary); margin-bottom:18px;" id="confirmText">Yakin ingin melanjutkan?</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" id="confirmCancel">Batal</button>
+          <button type="button" class="btn btn-danger-outline" id="confirmOk" style="background:var(--accent-red); color:#fff; border:none;">Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY_CLAIMS = 'claiman_edp_indomarco_claims_v1';
+      const STORAGE_KEY_PROFILE = 'claiman_edp_indomarco_profile_v1';
+
+      const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const MONTHS_FULL_ID = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+
+      // State
+      let claims = [];
+      let profile = {
+        nama: 'Staff EDP',
+        nik: '',
+        cabang: 'EDP · PT. Indomarco Prismatama',
+        wa: ''
+      };
+      let currentView = 'home';
+      let currentStatusFilter = 'all';
+      let currentPhotoData = '';
+      let pendingConfirmAction = null;
+
+      // Helpers
+      const el = (id) => document.getElementById(id);
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function currentMonthKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function formatRp(num) {
+        const n = Math.round(Number(num) || 0);
+        return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatInputDigits(str) {
+        const digits = String(str || '').replace(/\D/g, '');
+        if (!digits) return '';
+        return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function parseInputDigits(str) {
+        const digits = String(str || '').replace(/\D/g, '');
+        return digits ? parseInt(digits, 10) : 0;
+      }
+
+      function formatDateID(iso) {
+        if (!iso) return '-';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        const y = parts[0];
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        return `${d} ${MONTHS_ID[m] || parts[1]} ${y}`;
+      }
+
+      function formatMonthLabel(key) {
+        if (!key || key === 'all') return 'Semua Bulan';
+        const [y, m] = key.split('-');
+        const idx = parseInt(m, 10) - 1;
+        return `${MONTHS_FULL_ID[idx] || m} ${y}`;
+      }
+
+      function formatMonthShort(key) {
+        if (!key || key === 'all') return 'Semua';
+        const [y, m] = key.split('-');
+        const idx = parseInt(m, 10) - 1;
+        return `${MONTHS_ID[idx] || m} ${y}`;
+      }
+
+      function calcTotal(c) {
+        return (Number(c.kos) || 0) + (Number(c.makan) || 0) + (Number(c.trans) || 0);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const t = el('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      function statusClass(s) {
+        if (s === 'Cair') return 'status-cair';
+        if (s === 'Diajukan') return 'status-diajukan';
+        return 'status-draft';
+      }
+
+      // Persistence (wrapped safely)
+      function loadData() {
+        try {
+          const savedProfile = localStorage.getItem(STORAGE_KEY_PROFILE);
+          if (savedProfile) profile = { ...profile, ...JSON.parse(savedProfile) };
+        } catch (e) {}
+
+        try {
+          const savedClaims = localStorage.getItem(STORAGE_KEY_CLAIMS);
+          if (savedClaims) {
+            claims = JSON.parse(savedClaims);
+            if (!Array.isArray(claims)) claims = [];
+          } else {
+            // Seed 2 realistic editable sample records for immediate usability
+            const mk = currentMonthKey();
+            claims = [
+              {
+                id: 'sample-1',
+                judul: 'Kunjungan Maintenance POS & Jaringan Toko',
+                tanggal: `${mk}-12`,
+                status: 'Diajukan',
+                kos: 250000,
+                makan: 95000,
+                trans: 120000,
+                keterangan: 'Contoh data awal — silakan edit atau hapus. BBM & penggantian kabel LAN kasir.',
+                foto: '',
+                isSample: true
+              },
+              {
+                id: 'sample-2',
+                judul: 'Support Buka Toko Baru & Instalasi Komputer',
+                tanggal: `${mk}-04`,
+                status: 'Cair',
+                kos: 400000,
+                makan: 150000,
+                trans: 175000,
+                keterangan: 'Contoh data awal — menginap 2 malam, konsumsi lembur GO.',
+                foto: '',
+                isSample: true
+              }
+            ];
+            saveClaims();
+          }
+        } catch (e) {
+          claims = [];
+        }
+      }
+
+      function saveClaims() {
+        try {
+          localStorage.setItem(STORAGE_KEY_CLAIMS, JSON.stringify(claims));
+        } catch (e) {
+          showToast('Penyimpanan penuh. Coba hapus foto nota berukuran besar.');
+        }
+      }
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(profile));
+        } catch (e) {}
+      }
+
+      // Navigation
+      function switchView(view) {
+        currentView = view;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        el(`view-${view}`).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === view);
+        });
+        if (view === 'report') {
+          renderReportPreview();
+        }
+      }
+
+      // Month Options
+      function getAvailableMonths() {
+        const set = new Set();
+        set.add(currentMonthKey());
+        claims.forEach(c => {
+          if (c.tanggal && c.tanggal.length >= 7) set.add(c.tanggal.slice(0, 7));
+        });
+        return Array.from(set).sort().reverse();
+      }
+
+      function syncMonthDropdowns() {
+        const months = getAvailableMonths();
+        const prevClaimsVal = el('claimsMonthFilter').value || 'all';
+        const prevReportVal = el('reportMonthFilter').value || currentMonthKey();
+
+        const buildOpts = (includeAll) => {
+          let html = includeAll ? '<option value="all">Semua Periode</option>' : '';
+          months.forEach(m => {
+            html += `<option value="${m}">${formatMonthLabel(m)}</option>`;
+          });
+          return html;
+        };
+
+        el('claimsMonthFilter').innerHTML = buildOpts(true);
+        el('claimsMonthFilter').value = months.includes(prevClaimsVal) || prevClaimsVal === 'all' ? prevClaimsVal : 'all';
+
+        el('reportMonthFilter').innerHTML = buildOpts(true);
+        el('reportMonthFilter').value = months.includes(prevReportVal) || prevReportVal === 'all' ? prevReportVal : currentMonthKey();
+      }
+
+      // Render Helpers
+      function renderClaimCard(c) {
+        const total = calcTotal(c);
+        const sampleTag = c.isSample ? '<span class="badge-sample">Contoh</span>' : '';
+        const chips = [];
+        if (c.kos > 0) chips.push(`<span class="mini-chip">Kos: ${formatRp(c.kos)}</span>`);
+        if (c.makan > 0) chips.push(`<span class="mini-chip">Makan: ${formatRp(c.makan)}</span>`);
+        if (c.trans > 0) chips.push(`<span class="mini-chip">Trans: ${formatRp(c.trans)}</span>`);
+        if (c.foto) chips.push(`<span class="mini-chip" style="color:var(--primary);">Ada foto nota</span>`);
+
+        const noteHtml = c.keterangan ? `<div class="claim-note">${escapeHtml(c.keterangan)}</div>` : '';
+
+        return `
+          <article class="claim-card" data-id="${escapeHtml(c.id)}">
+            <div class="claim-head">
+              <div style="min-width:0;">
+                <div class="claim-title">${escapeHtml(c.judul)}${sampleTag}</div>
+                <div class="claim-date">${formatDateID(c.tanggal)}</div>
+              </div>
+              <span class="status-pill ${statusClass(c.status)}">${escapeHtml(c.status)}</span>
+            </div>
+            <div class="claim-chips">${chips.join('') || '<span class="mini-chip">Belum ada nominal</span>'}</div>
+            ${noteHtml}
+            <div class="claim-foot">
+              <div>
+                <div class="claim-total-label">Total</div>
+                <div class="claim-total-val">${formatRp(total)}</div>
+              </div>
+              <div class="claim-actions-inline">
+                <button type="button" class="chip-action wa" data-action="wa" data-id="${escapeHtml(c.id)}">WA</button>
+                <button type="button" class="chip-action" data-action="edit" data-id="${escapeHtml(c.id)}">Edit</button>
+                <button type="button" class="chip-action del" data-action="delete" data-id="${escapeHtml(c.id)}">Hapus</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderHome() {
+        const mk = currentMonthKey();
+        const monthClaims = claims
+          .filter(c => (c.tanggal || '').startsWith(mk))
+          .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+
+        const activeList = monthClaims.length ? monthClaims : claims;
+        const label = monthClaims.length ? formatMonthShort(mk) : 'Semua Data';
+
+        const sumKos = activeList.reduce((s, c) => s + (Number(c.kos) || 0), 0);
+        const sumMakan = activeList.reduce((s, c) => s + (Number(c.makan) || 0), 0);
+        const sumTrans = activeList.reduce((s, c) => s + (Number(c.trans) || 0), 0);
+        const grand = sumKos + sumMakan + sumTrans;
+
+        el('homeTotalAll').textContent = formatRp(grand);
+        el('homePeriodBadge').textContent = label;
+        el('homeSumKos').textContent = formatRp(sumKos);
+        el('homeSumMakan').textContent = formatRp(sumMakan);
+        el('homeSumTrans').textContent = formatRp(sumTrans);
+        el('homeCountBadge').textContent = `${activeList.length} klaim`;
+
+        const pKos = grand > 0 ? Math.round((sumKos / grand) * 100) : 0;
+        const pMakan = grand > 0 ? Math.round((sumMakan / grand) * 100) : 0;
+        const pTrans = grand > 0 ? Math.max(0, 100 - pKos - pMakan) : 0;
+
+        el('pctKos').textContent = `${pKos}%`;
+        el('pctMakan').textContent = `${pMakan}%`;
+        el('pctTrans').textContent = `${pTrans}%`;
+        el('barKos').style.width = `${pKos}%`;
+        el('barMakan').style.width = `${pMakan}%`;
+        el('barTrans').style.width = `${pTrans}%`;
+
+        const recent = [...claims]
+          .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''))
+          .slice(0, 4);
+
+        el('homeRecentList').innerHTML = recent.length
+          ? recent.map(renderClaimCard).join('')
+          : `<div class="card empty-state">
+               <div class="empty-icon">
+                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+               </div>
+               <div class="empty-title">Belum ada data claiman</div>
+               <div class="empty-sub">Tekan tombol + Tambah untuk mencatat klaim pertama Anda.</div>
+             </div>`;
+      }
+
+      function renderClaimsList() {
+        const q = (el('searchInput').value || '').trim().toLowerCase();
+        const mf = el('claimsMonthFilter').value || 'all';
+
+        const filtered = claims
+          .filter(c => {
+            if (currentStatusFilter !== 'all' && c.status !== currentStatusFilter) return false;
+            if (mf !== 'all' && !(c.tanggal || '').startsWith(mf)) return false;
+            if (q) {
+              const hay = `${c.judul || ''} ${c.keterangan || ''} ${c.status || ''}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          })
+          .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+
+        el('claimsList').innerHTML = filtered.length
+          ? filtered.map(renderClaimCard).join('')
+          : `<div class="card empty-state">
+               <div class="empty-title">Tidak ada claiman yang cocok</div>
+               <div class="empty-sub">Ubah filter status, periode bulan, atau kata kunci pencarian.</div>
+             </div>`;
+      }
+
+      function getReportItems() {
+        const mf = el('reportMonthFilter').value || 'all';
+        const sf = el('reportStatusFilter').value || 'all';
+        return claims
+          .filter(c => {
+            if (mf !== 'all' && !(c.tanggal || '').startsWith(mf)) return false;
+            if (sf !== 'all' && c.status !== sf) return false;
+            return true;
+          })
+          .sort((a, b) => (a.tanggal || '').localeCompare(b.tanggal || ''));
+      }
+
+      function renderAll() {
+        el('headerSub').textContent = profile.nama
+          ? `${profile.nama} · ${profile.cabang || 'PT. Indomarco Prismatama'}`
+          : (profile.cabang || 'EDP · PT. Indomarco Prismatama');
+        syncMonthDropdowns();
+        renderHome();
+        renderClaimsList();
+        if (currentView === 'report') renderReportPreview();
+      }
+
+      // Draw crisp PNG Report Card on Canvas
+      function drawReportCanvas(items) {
+        const canvas = el('reportCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = 900;
+        const pad = 44;
+        const rowH = 54;
+        const headerH = 195;
+        const tableHeadH = 44;
+        const bodyRows = Math.max(items.length, 1);
+        const summaryH = 135;
+        const footerH = 56;
+        const H = headerH + tableHeadH + (bodyRows * rowH) + summaryH + footerH;
+
+        canvas.width = W;
+        canvas.height = H;
+
+        // Background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top accent bar (Indomaret subtle stripe)
+        ctx.fillStyle = '#0B5CAD';
+        ctx.fillRect(0, 0, W * 0.72, 10);
+        ctx.fillStyle = '#E52521';
+        ctx.fillRect(W * 0.72, 0, W * 0.14, 10);
+        ctx.fillStyle = '#FACC15';
+        ctx.fillRect(W * 0.86, 0, W * 0.14, 10);
+
+        // Header
+        ctx.fillStyle = '#0B5CAD';
+        ctx.font = 'bold 26px Roboto, Arial, sans-serif';
+        ctx.fillText('REKAP CLAIMAN PRIBADI EDP', pad, 62);
+
+        ctx.fillStyle = '#4B5563';
+        ctx.font = '500 16px Roboto, Arial, sans-serif';
+        ctx.fillText(profile.cabang || 'PT. Indomarco Prismatama', pad, 88);
+
+        // Info strip
+        ctx.fillStyle = '#F4F7FA';
+        ctx.fillRect(pad, 110, W - pad * 2, 64);
+        ctx.strokeStyle = '#E2E7EE';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(pad, 110, W - pad * 2, 64);
+
+        const mf = el('reportMonthFilter').value || 'all';
+        const sf = el('reportStatusFilter').value || 'all';
+        const empText = profile.nik ? `${profile.nama || 'Staff EDP'} (NIK: ${profile.nik})` : (profile.nama || 'Staff EDP');
+
+        ctx.fillStyle = '#6B7280';
+        ctx.font = '500 12px Roboto, Arial, sans-serif';
+        ctx.fillText('NAMA / KARYAWAN', pad + 18, 132);
+        ctx.fillText('PERIODE', pad + 380, 132);
+        ctx.fillText('FILTER STATUS', pad + 610, 132);
+
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 15px Roboto, Arial, sans-serif';
+        ctx.fillText(empText.slice(0, 36), pad + 18, 155);
+        ctx.fillText(formatMonthLabel(mf), pad + 380, 155);
+        ctx.fillText(sf === 'all' ? 'Semua Status' : sf, pad + 610, 155);
+
+        // Table Header
+        const yTable = headerH;
+        ctx.fillStyle = '#0B5CAD';
+        ctx.fillRect(pad, yTable, W - pad * 2, tableHeadH);
+
+        const cols = [
+          { label: 'TANGGAL', x: pad + 14, align: 'left' },
+          { label: 'JUDUL CLAIMAN', x: pad + 128, align: 'left' },
+          { label: 'KOS/HOTEL', x: pad + 470, align: 'right' },
+          { label: 'KONSUMSI', x: pad + 585, align: 'right' },
+          { label: 'TRANSPORT', x: pad + 695, align: 'right' },
+          { label: 'TOTAL', x: W - pad - 14, align: 'right' }
+        ];
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 12.5px Roboto, Arial, sans-serif';
+        cols.forEach(col => {
+          ctx.textAlign = col.align;
+          ctx.fillText(col.label, col.x, yTable + 27);
+        });
+        ctx.textAlign = 'left';
+
+        // Rows
+        let y = yTable + tableHeadH;
+        if (items.length === 0) {
+          ctx.fillStyle = '#F9FAFB';
+          ctx.fillRect(pad, y, W - pad * 2, rowH);
+          ctx.fillStyle = '#6B7280';
+          ctx.font = '500 14px Roboto, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Belum ada data claiman pada periode ini.', W / 2, y + 32);
+          ctx.textAlign = 'left';
+          y += rowH;
+        } else {
+          items.forEach((c, idx) => {
+            if (idx % 2 === 1) {
+              ctx.fillStyle = '#F8FAFC';
+              ctx.fillRect(pad, y, W - pad * 2, rowH);
+            }
+            ctx.strokeStyle = '#E5E7EB';
+            ctx.beginPath();
+            ctx.moveTo(pad, y + rowH);
+            ctx.lineTo(W - pad, y + rowH);
+            ctx.stroke();
+
+            ctx.fillStyle = '#374151';
+            ctx.font = '500 13px Roboto, Arial, sans-serif';
+            ctx.fillText(formatDateID(c.tanggal), cols[0].x, y + 25);
+
+            ctx.fillStyle = '#111827';
+            ctx.font = 'bold 13px Roboto, Arial, sans-serif';
+            const titleShort = (c.judul || '-').length > 29 ? c.judul.slice(0, 28) + '…' : (c.judul || '-');
+            ctx.fillText(titleShort, cols[1].x, y + 25);
+
+            ctx.fillStyle = '#6B7280';
+            ctx.font = '500 11px Roboto, Arial, sans-serif';
+            const subNote = c.keterangan ? `[${c.status}] ${c.keterangan}` : `Status: ${c.status}`;
+            const subShort = subNote.length > 38 ? subNote.slice(0, 37) + '…' : subNote;
+            ctx.fillText(subShort, cols[1].x, y + 42);
+
+            ctx.fillStyle = '#374151';
+            ctx.font = '500 12.5px Roboto, Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(formatRp(c.kos).replace('Rp ', ''), cols[2].x, y + 31);
+            ctx.fillText(formatRp(c.makan).replace('Rp ', ''), cols[3].x, y + 31);
+            ctx.fillText(formatRp(c.trans).replace('Rp ', ''), cols[4].x, y + 31);
+
+            ctx.fillStyle = '#0B5CAD';
+            ctx.font = 'bold 13px Roboto, Arial, sans-serif';
+            ctx.fillText(formatRp(calcTotal(c)).replace('Rp ', ''), cols[5].x, y + 31);
+            ctx.textAlign = 'left';
+
+            y += rowH;
+          });
+        }
+
+        // Totals Box
+        const sumKos = items.reduce((s, c) => s + (Number(c.kos) || 0), 0);
+        const sumMakan = items.reduce((s, c) => s + (Number(c.makan) || 0), 0);
+        const sumTrans = items.reduce((s, c) => s + (Number(c.trans) || 0), 0);
+        const grand = sumKos + sumMakan + sumTrans;
+
+        const sumY = y + 20;
+        ctx.fillStyle = '#EBF3FC';
+        ctx.fillRect(pad, sumY, W - pad * 2, 92);
+        ctx.strokeStyle = '#BFD7F2';
+        ctx.strokeRect(pad, sumY, W - pad * 2, 92);
+
+        ctx.fillStyle = '#374151';
+        ctx.font = '600 12px Roboto, Arial, sans-serif';
+        ctx.fillText('TOTAL PENGINAPAN/KOS', pad + 18, sumY + 30);
+        ctx.fillText('TOTAL KONSUMSI/MAKAN', pad + 215, sumY + 30);
+        ctx.fillText('TOTAL TRANSPORTASI', pad + 420, sumY + 30);
+
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 16px Roboto, Arial, sans-serif';
+        ctx.fillText(formatRp(sumKos), pad + 18, sumY + 56);
+        ctx.fillText(formatRp(sumMakan), pad + 215, sumY + 56);
+        ctx.fillText(formatRp(sumTrans), pad + 420, sumY + 56);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0B5CAD';
+        ctx.font = 'bold 12px Roboto, Arial, sans-serif';
+        ctx.fillText('GRAND TOTAL CLAIMAN', W - pad - 18, sumY + 30);
+        ctx.font = 'bold 26px Roboto, Arial, sans-serif';
+        ctx.fillText(formatRp(grand), W - pad - 18, sumY + 62);
+        ctx.textAlign = 'left';
+
+        // Footer timestamp
+        const nowStr = new Date().toLocaleString('id-ID', {
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        ctx.fillStyle = '#9CA3AF';
+        ctx.font = '500 11.5px Roboto, Arial, sans-serif';
+        ctx.fillText(`Dicetak dari Aplikasi Claiman EDP · ${nowStr}`, pad, H - 24);
+        ctx.textAlign = 'right';
+        ctx.fillText(`Jumlah Item: ${items.length}`, W - pad, H - 24);
+        ctx.textAlign = 'left';
+
+        return canvas;
+      }
+
+      function renderReportPreview() {
+        const items = getReportItems();
+        el('reportItemCount').textContent = `${items.length} item`;
+        drawReportCanvas(items);
+      }
+
+      // Downloads
+      function downloadImage() {
+        const items = getReportItems();
+        const canvas = drawReportCanvas(items);
+        const filename = `Claiman_EDP_${todayISO()}.png`;
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            showToast('Gagal membuat gambar.');
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Gambar laporan berhasil diunduh.');
+        }, 'image/png');
+      }
+
+      async function shareImageToDevice() {
+        const items = getReportItems();
+        const canvas = drawReportCanvas(items);
+        const text = buildWAText(items);
+        canvas.toBlob(async (blob) => {
+          if (!blob) {
+            showToast('Gagal menyiapkan gambar.');
+            return;
+          }
+          const file = new File([blob], `Claiman_EDP_${todayISO()}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                title: 'Rekap Claiman EDP',
+                text,
+                files: [file]
+              });
+              return;
+            } catch (e) {
+              if (e && e.name === 'AbortError') return;
+            }
+          }
+          // Fallback: download image + open toast guidance
+          downloadImage();
+          showToast('Browser tidak mendukung share file langsung. Gambar telah diunduh.');
+        }, 'image/png');
+      }
+
+      // Real Excel XML (.xls) — opens natively in MS Excel, Google Sheets, WPS Office with zero CDN!
+      function xmlEsc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function downloadExcel() {
+        const items = getReportItems();
+        const mf = el('reportMonthFilter').value || 'all';
+        const sumKos = items.reduce((s, c) => s + (Number(c.kos) || 0), 0);
+        const sumMakan = items.reduce((s, c) => s + (Number(c.makan) || 0), 0);
+        const sumTrans = items.reduce((s, c) => s + (Number(c.trans) || 0), 0);
+        const grand = sumKos + sumMakan + sumTrans;
+
+        let rowsXml = '';
+        items.forEach((c, i) => {
+          const tot = calcTotal(c);
+          rowsXml += `
+      <Row ss:Height="20">
+        <Cell ss:StyleID="cellCenter"><Data ss:Type="Number">${i + 1}</Data></Cell>
+        <Cell ss:StyleID="cellText"><Data ss:Type="String">${xmlEsc(formatDateID(c.tanggal))}</Data></Cell>
+        <Cell ss:StyleID="cellText"><Data ss:Type="String">${xmlEsc(c.judul)}</Data></Cell>
+        <Cell ss:StyleID="cellCenter"><Data ss:Type="String">${xmlEsc(c.status)}</Data></Cell>
+        <Cell ss:StyleID="cellNum"><Data ss:Type="Number">${Number(c.kos) || 0}</Data></Cell>
+        <Cell ss:StyleID="cellNum"><Data ss:Type="Number">${Number(c.makan) || 0}</Data></Cell>
+        <Cell ss:StyleID="cellNum"><Data ss:Type="Number">${Number(c.trans) || 0}</Data></Cell>
+        <Cell ss:StyleID="cellNumBold"><Data ss:Type="Number">${tot}</Data></Cell>
+        <Cell ss:StyleID="cellText"><Data ss:Type="String">${xmlEsc(c.keterangan || '')}</Data></Cell>
+      </Row>`;
+        });
+
+        const xls = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="title"><Font ss:Bold="1" ss:Size="14" ss:Color="#0B5CAD"/></Style>
+  <Style ss:ID="subtitle"><Font ss:Size="10" ss:Color="#4B5563"/></Style>
+  <Style ss:ID="head">
+   <Font ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#0B5CAD" ss:Pattern="Solid"/>
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="cellText">
+   <Alignment ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="cellCenter">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="cellNum">
+   <NumberFormat ss:Format="&quot;Rp &quot;#,##0"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="cellNumBold">
+   <Font ss:Bold="1"/>
+   <NumberFormat ss:Format="&quot;Rp &quot;#,##0"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="totalLabel">
+   <Font ss:Bold="1" ss:Color="#0B5CAD"/>
+   <Interior ss:Color="#EBF3FC" ss:Pattern="Solid"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0B5CAD"/>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0B5CAD"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="totalNum">
+   <Font ss:Bold="1" ss:Color="#0B5CAD"/>
+   <Interior ss:Color="#EBF3FC" ss:Pattern="Solid"/>
+   <NumberFormat ss:Format="&quot;Rp &quot;#,##0"/>
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0B5CAD"/>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0B5CAD"/>
+   </Borders>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Rekap Claiman EDP">
+  <Table>
+   <Column ss:Width="35"/>
+   <Column ss:Width="90"/>
+   <Column ss:Width="220"/>
+   <Column ss:Width="75"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="105"/>
+   <Column ss:Width="115"/>
+   <Column ss:Width="220"/>
+   <Row ss:Height="24"><Cell ss:StyleID="title"><Data ss:Type="String">REKAP CLAIMAN PRIBADI EDP</Data></Cell></Row>
+   <Row><Cell ss:StyleID="subtitle"><Data ss:Type="String">${xmlEsc(profile.cabang || 'PT. Indomarco Prismatama')} | Nama: ${xmlEsc(profile.nama || '-')}${profile.nik ? ' (NIK: ' + xmlEsc(profile.nik) + ')' : ''}</Data></Cell></Row>
+   <Row><Cell ss:StyleID="subtitle"><Data ss:Type="String">Periode: ${xmlEsc(formatMonthLabel(mf))}</Data></Cell></Row>
+   <Row></Row>
+   <Row ss:Height="24">
+    <Cell ss:StyleID="head"><Data ss:Type="String">No</Data></Cell>
+    <Cell ss:StyleID="head"><Data ss:Type="String">Tanggal</Data></Cell>
+    <Cell ss:StyleID="head"><Data ss:Type="String">Judul Claiman</Data></Cell>
+    <Cell ss:StyleID="head"><Data ss:Type="String">Status</Data></Cell>
+    <Cell ss:StyleID="head"><Data ss:Type="String">Penginapan/Kos</Data></Cell>
+    <Cell ss:StyleID="head"><Data ss:Type="String">Konsumsi/Makan</Data></Cell>
+    <Cell ss:StyleID="head"><Data ss:Type="String">Transportasi</Data></Cell>
+    <Cell ss:StyleID="head"><Data ss:Type="String">Total</Data></Cell>
+    <Cell ss:StyleID="head"><Data ss:Type="String">Keterangan Tambahan</Data></Cell>
+   </Row>
+   ${rowsXml}
+   <Row ss:Height="24">
+    <Cell ss:MergeAcross="3" ss:StyleID="totalLabel"><Data ss:Type="String">TOTAL KESELURUHAN</Data></Cell>
+    <Cell ss:StyleID="totalNum"><Data ss:Type="Number">${sumKos}</Data></Cell>
+    <Cell ss:StyleID="totalNum"><Data ss:Type="Number">${sumMakan}</Data></Cell>
+    <Cell ss:StyleID="totalNum"><Data ss:Type="Number">${sumTrans}</Data></Cell>
+    <Cell ss:StyleID="totalNum"><Data ss:Type="Number">${grand}</Data></Cell>
+    <Cell ss:StyleID="totalLabel"><Data ss:Type="String"></Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+        const blob = new Blob([xls], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Claiman_EDP_${todayISO()}.xls`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('File Excel berhasil diunduh.');
+      }
+
+      // WhatsApp Share Formatting
+      function buildWAText(items) {
+        const mf = el('reportMonthFilter').value || 'all';
+        const sumKos = items.reduce((s, c) => s + (Number(c.kos) || 0), 0);
+        const sumMakan = items.reduce((s, c) => s + (Number(c.makan) || 0), 0);
+        const sumTrans = items.reduce((s, c) => s + (Number(c.trans) || 0), 0);
+        const grand = sumKos + sumMakan + sumTrans;
+
+        let lines = [
+          '*REKAP CLAIMAN PRIBADI — EDP*',
+          profile.cabang || 'PT. Indomarco Prismatama',
+          `Nama: ${profile.nama || '-'}${profile.nik ? ' (NIK: ' + profile.nik + ')' : ''}`,
+          `Periode: ${formatMonthLabel(mf)}`,
+          ''
+        ];
+
+        if (items.length === 0) {
+          lines.push('Belum ada data claiman.');
+        } else {
+          items.forEach((c, idx) => {
+            lines.push(`${idx + 1}. *${c.judul}* (${formatDateID(c.tanggal)}) [${c.status}]`);
+            if (c.kos > 0) lines.push(`   • Penginapan/Kos: ${formatRp(c.kos)}`);
+            if (c.makan > 0) lines.push(`   • Konsumsi/Makan: ${formatRp(c.makan)}`);
+            if (c.trans > 0) lines.push(`   • Transportasi: ${formatRp(c.trans)}`);
+            lines.push(`   Subtotal: *${formatRp(calcTotal(c))}*`);
+            if (c.keterangan) lines.push(`   Ket: ${c.keterangan}`);
+            lines.push('');
+          });
+        }
+
+        lines.push('--------------------');
+        lines.push(`Penginapan/Kos: ${formatRp(sumKos)}`);
+        lines.push(`Konsumsi/Makan: ${formatRp(sumMakan)}`);
+        lines.push(`Transportasi: ${formatRp(sumTrans)}`);
+        lines.push(`*GRAND TOTAL: ${formatRp(grand)}*`);
+        return lines.join('\n');
+      }
+
+      function buildSingleWAText(c) {
+        let lines = [
+          '*CLAIMAN PRIBADI — EDP*',
+          profile.cabang || 'PT. Indomarco Prismatama',
+          `Nama: ${profile.nama || '-'}${profile.nik ? ' (NIK: ' + profile.nik + ')' : ''}`,
+          '',
+          `*${c.judul}*`,
+          `Tanggal: ${formatDateID(c.tanggal)}`,
+          `Status: ${c.status}`,
+          `• Penginapan/Kos: ${formatRp(c.kos)}`,
+          `• Konsumsi/Makan: ${formatRp(c.makan)}`,
+          `• Transportasi: ${formatRp(c.trans)}`,
+          `*TOTAL: ${formatRp(calcTotal(c))}*`
+        ];
+        if (c.keterangan) lines.push(`Keterangan: ${c.keterangan}`);
+        return lines.join('\n');
+      }
+
+      function openWhatsApp(text) {
+        const cleanPhone = String(profile.wa || '').replace(/\D/g, '');
+        const base = cleanPhone ? `https://wa.me/${cleanPhone}` : 'https://wa.me/';
+        const url = `${base}?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      function copyTextFallback(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Teks WA disalin ke clipboard.'))
+            .catch(() => legacyCopy(text));
+        } else {
+          legacyCopy(text);
+        }
+      }
+
+      function legacyCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Teks WA disalin ke clipboard.');
+        } catch (e) {
+          showToast('Gagal menyalin teks.');
+        }
+        ta.remove();
+      }
+
+      // Modals
+      function openModal(id) { el(id).classList.add('open'); }
+      function closeModal(id) { el(id).classList.remove('open'); }
+
+      function updateFormLiveTotal() {
+        const sum = parseInputDigits(el('inpKos').value)
+          + parseInputDigits(el('inpMakan').value)
+          + parseInputDigits(el('inpTrans').value);
+        el('formLiveTotal').textContent = formatRp(sum);
+      }
+
+      function openAddModal() {
+        el('claimModalTitle').textContent = 'Tambah Claiman Baru';
+        el('editClaimId').value = '';
+        el('inpJudul').value = '';
+        el('inpTanggal').value = todayISO();
+        el('inpStatus').value = 'Draft';
+        el('inpKos').value = '';
+        el('inpMakan').value = '';
+        el('inpTrans').value = '';
+        el('inpKet').value = '';
+        currentPhotoData = '';
+        el('inpFoto').value = '';
+        el('receiptPreviewWrap').style.display = 'none';
+        el('receiptLabel').textContent = 'Pilih foto nota dari galeri / kamera';
+        updateFormLiveTotal();
+        openModal('claimModal');
+      }
+
+      function openEditModal(id) {
+        const c = claims.find(x => x.id === id);
+        if (!c) return;
+        el('claimModalTitle').textContent = 'Edit Claiman';
+        el('editClaimId').value = c.id;
+        el('inpJudul').value = c.judul || '';
+        el('inpTanggal').value = c.tanggal || todayISO();
+        el('inpStatus').value = c.status || 'Draft';
+        el('inpKos').value = c.kos ? formatInputDigits(c.kos) : '';
+        el('inpMakan').value = c.makan ? formatInputDigits(c.makan) : '';
+        el('inpTrans').value = c.trans ? formatInputDigits(c.trans) : '';
+        el('inpKet').value = c.keterangan || '';
+        currentPhotoData = c.foto || '';
+        if (currentPhotoData) {
+          el('receiptPreviewImg').src = currentPhotoData;
+          el('receiptPreviewWrap').style.display = 'block';
+          el('receiptLabel').textContent = 'Ganti foto nota';
+        } else {
+          el('receiptPreviewWrap').style.display = 'none';
+          el('receiptLabel').textContent = 'Pilih foto nota dari galeri / kamera';
+        }
+        updateFormLiveTotal();
+        openModal('claimModal');
+      }
+
+      function openDetailModal(id) {
+        const c = claims.find(x => x.id === id);
+        if (!c) return;
+        const fotoHtml = c.foto
+          ? `<div style="margin-top:14px;">
+               <div class="form-label">Lampiran Foto Nota</div>
+               <img src="${c.foto}" alt="Nota" style="width:100%; border-radius:12px; border:1px solid var(--line);" />
+             </div>`
+          : '';
+
+        el('detailBody').innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:12px;">
+            <div>
+              <div style="font-size:16px; font-weight:700; color:var(--text);">${escapeHtml(c.judul)}</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">${formatDateID(c.tanggal)}</div>
+            </div>
+            <span class="status-pill ${statusClass(c.status)}">${escapeHtml(c.status)}</span>
+          </div>
+          <div class="detail-row"><span class="detail-label">Penginapan / Kos</span><span class="detail-val">${formatRp(c.kos)}</span></div>
+          <div class="detail-row"><span class="detail-label">Konsumsi / Makan</span><span class="detail-val">${formatRp(c.makan)}</span></div>
+          <div class="detail-row"><span class="detail-label">Transportasi</span><span class="detail-val">${formatRp(c.trans)}</span></div>
+          <div class="detail-row"><span class="detail-label" style="font-weight:700; color:var(--primary);">Total Claiman</span><span class="detail-val" style="font-size:16px; color:var(--primary);">${formatRp(calcTotal(c))}</span></div>
+          <div style="margin-top:12px;">
+            <div class="form-label">Keterangan Tambahan</div>
+            <div class="info-note">${escapeHtml(c.keterangan || 'Tidak ada keterangan tambahan.')}</div>
+          </div>
+          ${fotoHtml}
+        `;
+
+        el('detailFoot').innerHTML = `
+          <div class="btn-row">
+            <button type="button" class="btn btn-wa" id="detailShareWA">Share WA</button>
+            <button type="button" class="btn btn-primary" id="detailEdit">Edit Data</button>
+          </div>
+        `;
+
+        el('detailShareWA').onclick = () => openWhatsApp(buildSingleWAText(c));
+        el('detailEdit').onclick = () => {
+          closeModal('detailModal');
+          openEditModal(c.id);
+        };
+        openModal('detailModal');
+      }
+
+      function askConfirm(title, text, onOk) {
+        el('confirmTitle').textContent = title;
+        el('confirmText').textContent = text;
+        pendingConfirmAction = onOk;
+        openModal('confirmModal');
+      }
+
+      // Compress uploaded receipt photo to keep localStorage lightweight
+      function compressImageFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            callback(c.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = () => callback('');
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        // Bottom Nav
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
+
+        el('btnSeeAll').addEventListener('click', () => switchView('claims'));
+        el('fabAdd').addEventListener('click', openAddModal);
+
+        // Quick actions on Home
+        el('quickDownloadImg').addEventListener('click', downloadImage);
+        el('quickDownloadExcel').addEventListener('click', downloadExcel);
+        el('quickShareWA').addEventListener('click', () => openWhatsApp(buildWAText(getReportItems())));
+
+        // Report actions
+        el('btnDownloadImg').addEventListener('click', downloadImage);
+        el('btnDownloadExcel').addEventListener('click', downloadExcel);
+        el('btnShareWA').addEventListener('click', () => openWhatsApp(buildWAText(getReportItems())));
+        el('btnCopyWA').addEventListener('click', () => copyTextFallback(buildWAText(getReportItems())));
+        el('btnShareImgWA').addEventListener('click', shareImageToDevice);
+
+        // Filters
+        el('searchInput').addEventListener('input', renderClaimsList);
+        el('claimsMonthFilter').addEventListener('change', renderClaimsList);
+        el('reportMonthFilter').addEventListener('change', renderReportPreview);
+        el('reportStatusFilter').addEventListener('change', renderReportPreview);
+
+        el('statusFilterRow').addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-chip');
+          if (!btn) return;
+          currentStatusFilter = btn.dataset.status;
+          document.querySelectorAll('#statusFilterRow .filter-chip').forEach(c => {
+            c.classList.toggle('active', c === btn);
+          });
+          renderClaimsList();
+        });
+
+        // Delegate card actions (Home & Claims lists)
+        ['homeRecentList', 'claimsList'].forEach(containerId => {
+          el(containerId).addEventListener('click', (e) => {
+            const actionBtn = e.target.closest('[data-action]');
+            if (actionBtn) {
+              e.stopPropagation();
+              const id = actionBtn.dataset.id;
+              const action = actionBtn.dataset.action;
+              const item = claims.find(x => x.id === id);
+              if (!item) return;
+              if (action === 'wa') {
+                openWhatsApp(buildSingleWAText(item));
+              } else if (action === 'edit') {
+                openEditModal(id);
+              } else if (action === 'delete') {
+                askConfirm('Hapus Claiman', `Hapus "${item.judul}"?`, () => {
+                  claims = claims.filter(x => x.id !== id);
+                  saveClaims();
+                  renderAll();
+                  showToast('Claiman dihapus.');
+                });
+              }
+              return;
+            }
+            const card = e.target.closest('.claim-card');
+            if (card) openDetailModal(card.dataset.id);
+          });
+        });
+
+        // Currency formatting inputs
+        document.querySelectorAll('.currency-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            inp.value = formatInputDigits(inp.value);
+            updateFormLiveTotal();
+          });
+        });
+
+        // Photo upload
+        el('inpFoto').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImageFile(file, (dataUrl) => {
+            if (!dataUrl) {
+              showToast('Gagal membaca foto.');
+              return;
+            }
+            currentPhotoData = dataUrl;
+            el('receiptPreviewImg').src = dataUrl;
+            el('receiptPreviewWrap').style.display = 'block';
+            el('receiptLabel').textContent = 'Ganti foto nota';
+          });
+        });
+
+        el('btnRemoveFoto').addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          currentPhotoData = '';
+          el('inpFoto').value = '';
+          el('receiptPreviewWrap').style.display = 'none';
+          el('receiptLabel').textContent = 'Pilih foto nota dari galeri / kamera';
+        });
+
+        // Save Claim Form
+        el('claimForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const judul = el('inpJudul').value.trim();
+          const tanggal = el('inpTanggal').value;
+          if (!judul || !tanggal) {
+            showToast('Judul dan tanggal wajib diisi.');
+            return;
+          }
+          const editId = el('editClaimId').value;
+          const payload = {
+            id: editId || ('clm-' + Date.now()),
+            judul,
+            tanggal,
+            status: el('inpStatus').value,
+            kos: parseInputDigits(el('inpKos').value),
+            makan: parseInputDigits(el('inpMakan').value),
+            trans: parseInputDigits(el('inpTrans').value),
+            keterangan: el('inpKet').value.trim(),
+            foto: currentPhotoData,
+            isSample: false
+          };
+
+          if (editId) {
+            const idx = claims.findIndex(x => x.id === editId);
+            if (idx !== -1) claims[idx] = payload;
+            showToast('Perubahan disimpan.');
+          } else {
+            claims.unshift(payload);
+            showToast('Claiman baru ditambahkan.');
+          }
+          saveClaims();
+          closeModal('claimModal');
+          renderAll();
+        });
+
+        // Modal close buttons
+        el('closeClaimModal').addEventListener('click', () => closeModal('claimModal'));
+        el('closeDetailModal').addEventListener('click', () => closeModal('detailModal'));
+        el('closeProfileModal').addEventListener('click', () => closeModal('profileModal'));
+
+        // Backdrop click close
+        ['claimModal', 'detailModal', 'profileModal', 'confirmModal'].forEach(id => {
+          el(id).addEventListener('click', (e) => {
+            if (e.target.id === id) closeModal(id);
+          });
+        });
+
+        // Profile Modal
+        el('btnOpenProfile').addEventListener('click', () => {
+          el('profNama').value = profile.nama || '';
+          el('profNik').value = profile.nik || '';
+          el('profCabang').value = profile.cabang || 'EDP · PT. Indomarco Prismatama';
+          el('profWa').value = profile.wa || '';
+          openModal('profileModal');
+        });
+
+        el('profileForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          profile = {
+            nama: el('profNama').value.trim() || 'Staff EDP',
+            nik: el('profNik').value.trim(),
+            cabang: el('profCabang').value.trim() || 'EDP · PT. Indomarco Prismatama',
+            wa: el('profWa').value.trim().replace(/\D/g, '')
+          };
+          saveProfile();
+          closeModal('profileModal');
+          renderAll();
+          showToast('Profil disimpan.');
+        });
+
+        // Confirm Modal
+        el('confirmCancel').addEventListener('click', () => {
+          pendingConfirmAction = null;
+          closeModal('confirmModal');
+        });
+        el('confirmOk').addEventListener('click', () => {
+          const fn = pendingConfirmAction;
+          pendingConfirmAction = null;
+          closeModal('confirmModal');
+          if (typeof fn === 'function') fn();
+        });
+
+        // Backup & Restore JSON
+        el('btnBackupJSON').addEventListener('click', () => {
+          const payload = JSON.stringify({ profile, claims, exportedAt: new Date().toISOString() }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `Backup_Claiman_EDP_${todayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Backup JSON berhasil diunduh.');
+        });
+
+        el('btnRestoreTrigger').addEventListener('click', () => el('restoreFileInput').click());
+        el('restoreFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (Array.isArray(parsed.claims)) {
+                claims = parsed.claims;
+                if (parsed.profile) profile = { ...profile, ...parsed.profile };
+                saveClaims();
+                saveProfile();
+                renderAll();
+                showToast(`Restore berhasil (${claims.length} data).`);
+              } else {
+                showToast('Format file backup tidak valid.');
+              }
+            } catch (err) {
+              showToast('Gagal membaca file JSON.');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Clear all
+        el('btnClearAllData').addEventListener('click', () => {
+          askConfirm('Hapus Semua Data', 'Seluruh catatan claiman di perangkat ini akan dihapus permanen. Lanjutkan?', () => {
+            claims = [];
+            saveClaims();
+            renderAll();
+            showToast('Semua data telah dihapus.');
+          });
+        });
+      }
+
+      // Boot
+      loadData();
+      bindEvents();
+      renderAll();
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Claiman Pribadi EDP - PT. Indomarco Prismatama",
+  "short_name": "Claiman EDP",
+  "description": "Aplikasi monitoring claiman pribadi EDP (Penginapan/Kos, Konsumsi/Makan, Transportasi) dengan ekspor gambar, Excel, dan share WhatsApp.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F7",
+  "theme_color": "#0B5CAD",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
